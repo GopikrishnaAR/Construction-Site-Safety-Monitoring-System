@@ -16,7 +16,7 @@ import {
   RefreshCw
 } from 'lucide-react';
 
-const API_URL = 'http://localhost:8000';
+const API_URL = 'https://construction-site-safety-monitoring.onrender.com';
 
 function App() {
   const [activeTab, setActiveTab] = useState('monitor');
