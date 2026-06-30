@@ -1,0 +1,13 @@
+ultralytics>=8.1.0
+opencv-python>=4.8.0
+streamlit>=1.30.0
+fastapi>=0.109.0
+uvicorn>=0.27.0
+reportlab>=4.0.0
+pyyaml>=6.0.1
+matplotlib>=3.8.0
+pandas>=2.1.0
+numpy>=1.24.0
+pydantic>=2.5.0
+requests>=2.31.0
+python-dotenv>=1.0.0

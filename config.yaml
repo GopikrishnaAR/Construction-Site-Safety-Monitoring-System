@@ -1,0 +1,89 @@
+alerts:
+  email_recipient: safety_officer@construction.com
+  enable_email: false
+  enable_slack: false
+  enable_sound: true
+  slack_webhook_url: https://hooks.slack.com/services/YOUR/WEBHOOK/URL
+cameras:
+- barrier_line:
+    end:
+    - 540
+    - 250
+    start:
+    - 100
+    - 250
+  id: cam_01
+  name: Main Scaffold Area
+  source: videos/sample.mp4
+  type: video
+  zone_polygon:
+  - - 50
+    - 300
+  - - 590
+    - 300
+  - - 630
+    - 470
+  - - 10
+    - 470
+- barrier_line:
+    end:
+    - 480
+    - 220
+    start:
+    - 150
+    - 220
+  id: cam_02
+  name: Entrance Gateway
+  source: videos/sample_entrance.mp4
+  type: video
+  zone_polygon:
+  - - 200
+    - 200
+  - - 440
+    - 200
+  - - 500
+    - 450
+  - - 140
+    - 450
+- barrier_line:
+    end:
+    - 480
+    - 180
+    start:
+    - 150
+    - 180
+  id: upload_stock-footage-cctv-high-angle-view-of-four-multiethnic-construction-engineers-standing-by-table-while-analyzing
+  name: 'Uploaded: stock-footage-cctv-high-angle-view-of-four-multiethnic-construction-engineers-standing-by-table-while-analyzing.mp4'
+  source: videos\uploaded_stock-footage-cctv-high-angle-view-of-four-multiethnic-construction-engineers-standing-by-table-while-analyzing.mp4
+  type: video
+  zone_polygon:
+  - - 100
+    - 200
+  - - 540
+    - 200
+  - - 600
+    - 450
+  - - 50
+    - 450
+models:
+  helmet_model: weights/helmet.pt
+  person_model: yolo11n.pt
+  pose_model: yolo11n-pose.pt
+  vest_model: weights/vest.pt
+system:
+  db_path: database/events.db
+  reports_dir: reports
+  screenshots_dir: screenshots
+  videos_dir: videos
+  weights_dir: weights
+thresholds:
+  behavior:
+    fall_angle_threshold: 30.0
+    fall_aspect_ratio: 1.3
+    running_speed: 15.0
+    running_window: 5
+  confidence:
+    helmet: 0.55
+    person: 0.5
+    pose: 0.5
+    vest: 0.55

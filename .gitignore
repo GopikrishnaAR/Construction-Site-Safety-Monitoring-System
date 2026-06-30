@@ -1,0 +1,33 @@
+# Environment Secrets
+.env
+.env.*
+
+# Python Cache & Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Javascript / Node
+node_modules/
+frontend/node_modules/
+frontend/dist/
+.eslintcache
+
+# Databases & Safety Logs
+database/*.db
+database/*.sqlite
+
+# Screenshots, Reports, & Large Videos
+screenshots/
+reports/*.pdf
+videos/uploaded_*
+videos/uploaded/
+*.zip
+
+# YOLO weights
+*.pt
+weights/

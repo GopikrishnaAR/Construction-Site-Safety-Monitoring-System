@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    container_name: safety-monitoring-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./database:/app/database
+      - ./screenshots:/app/screenshots
+      - ./reports:/app/reports
+      - ./weights:/app/weights
+    restart: always
+    command: uvicorn inference.main:app --host 0.0.0.0 --port 8000
+
+  dashboard:
+    build: .
+    container_name: safety-monitoring-dashboard
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./database:/app/database
+      - ./screenshots:/app/screenshots
+      - ./reports:/app/reports
+    environment:
+      - STREAMLIT_SERVER_PORT=8501
+      - STREAMLIT_SERVER_ADDRESS=0.0.0.0
+    depends_on:
+      - api
+    restart: always
+    command: streamlit run dashboard/streamlit_app.py --server.port 8501 --server.address 0.0.0.0
